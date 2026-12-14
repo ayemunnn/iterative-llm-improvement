@@ -1,0 +1,7 @@
+{
+  "mode":"main", "task":"exact", "data_seed":9917, "seeds":[11,23,37],
+  "sizes":{"train":2000,"validation":400,"test":400,"challenge":400},
+  "k":4, "steps":100, "beta":0.1, "lr":0.000005, "bootstrap":5000,
+  "model":"Qwen/Qwen2.5-0.5B-Instruct",
+  "revision":"7ae557604adf67be50417f59c2c2f167def9a775"
+}

@@ -1,0 +1,5 @@
+{
+  "mode":"smoke", "task":"digit", "data_seed":1281, "seeds":[11],
+  "sizes":{"train":120,"validation":40,"test":40,"challenge":40},
+  "k":4, "steps":24, "beta":0.5, "lr":0.9, "bootstrap":200
+}

@@ -1,0 +1,28 @@
+# CPU experiment protocol
+
+## Question and scope
+
+Does refreshing the source of candidates improve greedy accuracy over drawing from a frozen source at the same budget? The primary contrast is B3.2 minus B4.2 on fresh operand pairs. A positive change is plausible if the current policy proposes correct digits more often. It can also concentrate training on states already solved. Compare against zero in either direction.
+
+This is a small controlled study of sampling and pair construction. The policy is a 200-row lookup table. Each row has ten trainable logits, one per output digit. Its input is the operator and the two operands modulo ten. The feature extractor knows the useful representation in advance. It never computes the target. Many new questions map to previously seen rows. Accuracy on that split measures lookup reuse, with no inference about free-form reasoning.
+
+## Locked design
+
+Use configs/cpu.yaml unchanged. One fixed task population and three initializations (11, 23, 37). The smoke task uses another seed and smaller counts. For each run, save the source hash, environment, data hashes and all outcomes. No early stopping or selection. Generate test and challenge only after all training is complete.
+
+- Generate 1,500 train, 300 validation, 300 test and 300 challenge items. Balance two-digit and three-digit operand lengths. The larger operand comes first. Return the nonnegative last digit of a sum or difference. Split by hashed operand pair, independent of operation. No reversed or repeated operand pairs. Reserve rows where (a + 3b) mod 5 equals zero for the challenge. This precludes any transfer there by design and serves as a leakage check.
+- B0 is the fixed starting policy, with independent normal logits of standard deviation 0.16. Skip B1 to isolate preference updates. B2 is one exact-feedback round. B3 refreshes the sampler for the second round. B4 updates the policy in both rounds but draws fresh samples from B0 each time. B5 trains on B3's same pools with plurality votes as a self-consistency proxy. It does not use a separate language-model judge. B2, B3 and B4 share the first round exactly.
+- Per round and seed, sample four times with replacement at temperature 1 for every prompt. Use the same pseudorandom stream for corresponding arms. For exact feedback take the first correct answer and first distinct incorrect answer. Omit prompts lacking a strict preference. For voting, take the unique most frequent digit against a least frequent different digit, breaking a bottom tie by first occurrence. Reject tied tops and unanimous pools. Log the outcome for each prompt. A wrong vote winner is an accepted vote choosing an incorrect digit, including when no correct digit was available.
+- Each two-round arm gets 12,000 candidate slots, one digit each, and 800 single-pair SGD steps. Shuffle pairs without replacement, reshuffling when exhausted. Distinct training examples can differ. The fixed reference is B0 throughout. Use beta 0.5 and learning rate 0.9. With logits w and reference v, the margin is beta times [(w_chosen − w_rejected) − (v_chosen − v_rejected)]. Minimize softplus of the negative margin. The derivative is implemented directly and tested by finite differences.
+- Evaluate greedy exact accuracy, probability-based negative log likelihood, subgroup accuracy, format validity, missing predictions, pool diversity, training reward, vote errors and pair yield. Validity is automatic for this closed vocabulary. Report sample standard deviations between seeds. Use 2,000 paired percentile resamples of item differences averaged over the three seeds. Resampling does not cover new initializations or correlated feature rows. Treat intervals as descriptive. No significance or generalization claim.
+- Stop if any arm cannot fill the budget. If interrupted, rerun the same command. An atomic record binds the seed, parent, sampling policy, reference, candidate hash and payload. Use one writer per directory. Resume requires matching runtime, source and configuration.
+
+## Planned language-model pilot · blocked
+
+The [Qwen model card](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) lists Apache 2.0. The [pinned revision](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/commit/7ae557604adf67be50417f59c2c2f167def9a775) is recorded in configs/main.yaml. Files and training compatibility have yet to be tested. The arithmetic generator uses four operations and a separate affine-fraction challenge. It exports training and validation only. Main training is deliberately unavailable.
+
+After authorization in a CUDA environment, verify weight hashes, tokenizer and license, then test and pin compatible PyTorch, Transformers, Datasets, PEFT and TRL versions. Start with one small validation-only timing run. Measure peak VRAM, tokens, seconds and cost before approving a larger budget. Recheck pair yield, strict numeric output compliance, LoRA changes and adapter reloads. Predefine a model-judge prompt, counterbalance answer positions and audit ties, invalid responses and errors against exact scoring. Freeze the settings before evaluating retained checkpoints. The proposed full B3 arm alone has 16,000 candidate slots per seed. No GPU time or dollar estimate is supported yet.
+
+## Related work
+
+[Rafailov et al., Direct Preference Optimization](https://arxiv.org/abs/2305.18290) motivates the fixed-reference loss. [Yuan et al., Self-Rewarding Language Models](https://arxiv.org/abs/2401.10020) motivates the feedback comparison. The digit vote is a distinct intervention and cannot establish the quality of a language-model judge. No third-party implementation, dataset or weights were imported.

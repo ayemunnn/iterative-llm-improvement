@@ -1,0 +1,5 @@
+{
+  "mode":"cpu", "task":"digit", "data_seed":3011, "seeds":[11,23,37],
+  "sizes":{"train":1500,"validation":300,"test":300,"challenge":300},
+  "k":4, "steps":400, "beta":0.5, "lr":0.9, "bootstrap":2000
+}

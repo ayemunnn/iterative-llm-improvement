@@ -1,0 +1,63 @@
+{
+  "coverage": [
+    {
+      "seed": 11,
+      "arm": "B3",
+      "wrong_before": 34,
+      "updates_on_wrong": 45,
+      "unique_wrong_updated": 22,
+      "unique_states_updated": 137
+    },
+    {
+      "seed": 11,
+      "arm": "B4",
+      "wrong_before": 34,
+      "updates_on_wrong": 70,
+      "unique_wrong_updated": 33,
+      "unique_states_updated": 152
+    },
+    {
+      "seed": 23,
+      "arm": "B3",
+      "wrong_before": 36,
+      "updates_on_wrong": 56,
+      "unique_wrong_updated": 31,
+      "unique_states_updated": 143
+    },
+    {
+      "seed": 23,
+      "arm": "B4",
+      "wrong_before": 36,
+      "updates_on_wrong": 75,
+      "unique_wrong_updated": 32,
+      "unique_states_updated": 147
+    },
+    {
+      "seed": 37,
+      "arm": "B3",
+      "wrong_before": 48,
+      "updates_on_wrong": 78,
+      "unique_wrong_updated": 38,
+      "unique_states_updated": 147
+    },
+    {
+      "seed": 37,
+      "arm": "B4",
+      "wrong_before": 48,
+      "updates_on_wrong": 96,
+      "unique_wrong_updated": 40,
+      "unique_states_updated": 146
+    }
+  ],
+  "train_states": 160,
+  "test_states": 138,
+  "unseen_test_states": 0,
+  "cluster_interval": [
+    -0.04195011337868481,
+    0.0031746031746031746
+  ],
+  "average_updates_on_wrong": {
+    "B3": 59.666666666666664,
+    "B4": 80.33333333333333
+  }
+}

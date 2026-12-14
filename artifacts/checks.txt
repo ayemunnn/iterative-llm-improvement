@@ -1,0 +1,28 @@
+All checks passed!
+9 files already formatted
+test_bad_config (test_pilot.Data.test_bad_config) ... ok
+test_disjoint (test_pilot.Data.test_disjoint) ... ok
+test_exact_dataset_on_fixture_seed (test_pilot.Data.test_exact_dataset_on_fixture_seed) ... ok
+test_no_silent_fallback (test_pilot.Data.test_no_silent_fallback) ... ok
+test_repeat_and_independence (test_pilot.Data.test_repeat_and_independence) ... ok
+test_corrupt_checkpoint (test_pilot.Integration.test_corrupt_checkpoint) ... ok
+test_mismatched_config (test_pilot.Integration.test_mismatched_config) ... ok
+test_resume_missing_round (test_pilot.Integration.test_resume_missing_round) ... ok
+test_round_two_uses_updated_weights (test_pilot.Integration.test_round_two_uses_updated_weights) ... ok
+test_seal_report_and_tamper_check (test_pilot.Integration.test_seal_report_and_tamper_check) ... ok
+test_direction_and_ties (test_pilot.Scoring.test_direction_and_ties) ... ok
+test_fraction (test_pilot.Scoring.test_fraction) ... ok
+test_gradient (test_pilot.Scoring.test_gradient) ... ok
+test_intervals (test_pilot.Scoring.test_intervals) ... ok
+test_missing_predictions_count (test_pilot.Scoring.test_missing_predictions_count) ... ok
+test_reject_malformed (test_pilot.Scoring.test_reject_malformed) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.547s
+
+OK
+smoke-21e78bad819f
+Read artifacts/smoke/results.md
+{'per_two_round_arm_per_seed': {'training_prompts': 4000, 'candidate_slots': 16000, 'optimizer_steps': 200}, 'seeds': [11, 23, 37], 'mode': 'main', 'estimated_gpu_time': None}
+cpu-a867a765c35d
+cpu-a867a765c35d
